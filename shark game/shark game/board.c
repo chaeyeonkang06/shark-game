@@ -5,20 +5,35 @@
 //  Created by 강채연 on 11/27/25.
 //
 
+#include <stdio.h> // FIX: 헤더 추가
+#include <stdlib.h> // rand() 때문에 필요
 
 int board_getSharkPosition(void);
 int board_stepShark(void);
 
+#include "board.h"
 
-#define N_BOARD             20
-#define BOARDSTATUS_OK      1
-#define BOARDSTATUS_NOK     0
 #define N_COINPOS           12
 #defind MAX_COIN            4
+#define MAX_SHARKSTEP       6
+#define SHARK_INIPOS        -4
 
 static int board_status[N_BOARD];
 static int board_coin[N_BOARD];
 static int shark_position;
+
+int board_stepShark(void)
+{
+    int step = rand()%MAX_SHARKSTEP + 1;
+    int i;
+    for(i=0;i<step;i++)
+    {
+        int posIdx = shark_position + i + 1;
+        if(posIdx >= 0)
+        board_status[posIdx] = BOARDSTATUS_NOK;
+    }
+    shark_position += step;
+}
 
 void board_printBoardStatus(void)
 {
@@ -60,6 +75,9 @@ int board_getBoardCoin(int pos)
 void board_initBoard(void)
 {
     int i;
+    
+    shark_position = SHARK_INIPOS;
+    
     //배열 초기화
     for(i=0;i<N_BOARD;i++)
     {
